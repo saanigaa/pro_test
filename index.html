@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saniga J — Developer Profile</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #0d1117; color: #e6edf3; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #161b22; }
+        ::-webkit-scrollbar-thumb { background: #30363d; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #484f58; }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(88, 166, 255, 0.15); }
+            50% { box-shadow: 0 0 40px rgba(88, 166, 255, 0.3); }
+        }
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .animate-fadeInUp { animation: fadeInUp 0.8s ease forwards; }
+        .animate-fadeIn { animation: fadeIn 1s ease forwards; }
+        .animate-slideInLeft { animation: slideInLeft 0.8s ease forwards; }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+        .delay-600 { animation-delay: 0.6s; }
+        .delay-700 { animation-delay: 0.7s; }
+        .delay-800 { animation-delay: 0.8s; }
+
+        .hidden-anim { opacity: 0; }
+
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, #58a6ff, #3fb950, #f78166);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 4s ease infinite;
+        }
+
+        /* Glass card */
+        .glass-card {
+            background: rgba(22, 27, 34, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: #58a6ff;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(88, 166, 255, 0.1);
+        }
+
+        /* Profile image */
+        .profile-img {
+            border: 3px solid #30363d;
+            transition: all 0.4s ease;
+        }
+        .profile-img:hover {
+            border-color: #58a6ff;
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        /* Contribution graph */
+        .contrib-cell {
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+            transition: all 0.2s ease;
+        }
+        .contrib-cell:hover {
+            transform: scale(1.5);
+            outline: 2px solid #58a6ff;
+        }
+
+        /* Skill bar */
+        .skill-bar {
+            height: 8px;
+            border-radius: 4px;
+            background: #21262d;
+            overflow: hidden;
+        }
+        .skill-fill {
+            height: 100%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #58a6ff, #3fb950);
+            transition: width 1.5s ease;
+            width: 0;
+        }
+        .skill-fill.animated { width: var(--fill); }
+
+        /* Nav */
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #58a6ff;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+        .nav-link:hover { color: #58a6ff; }
+
+        /* Typing effect */
+        .typing-text {
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid #58a6ff;
+            animation: typing 3s steps(40) 1s forwards, blink 0.75s step-end infinite;
+            width: 0;
+        }
+
+        /* Repo language dot */
+        .lang-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* Status indicator */
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background: #3fb950;
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        /* Section divider */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #30363d, transparent);
+        }
+
+        /* Hero background particles */
+        .hero-bg {
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(ellipse at 20% 50%, rgba(88, 166, 255, 0.08) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 20%, rgba(63, 185, 80, 0.06) 0%, transparent 50%),
+                        radial-gradient(ellipse at 50% 80%, rgba(247, 129, 102, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* Social icon hover */
+        .social-icon {
+            transition: all 0.3s ease;
+            color: #8b949e;
+        }
+        .social-icon:hover {
+            color: #58a6ff;
+            transform: translateY(-3px);
+        }
+
+        /* Tag */
+        .tag {
+            background: rgba(88, 166, 255, 0.1);
+            border: 1px solid rgba(88, 166, 255, 0.3);
+            color: #58a6ff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+        .tag:hover {
+            background: rgba(88, 166, 255, 0.2);
+            border-color: #58a6ff;
+        }
+
+        /* Smooth scroll */
+        html { scroll-behavior: smooth; }
+
+        /* Mobile menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        .mobile-menu.open { transform: translateX(0); }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-opacity-90" style="background: rgba(13, 17, 23, 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid #21262d;">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2 text-white font-bold text-xl">
+                <i class="fa-brands fa-github text-2xl"></i>
+                <span class="font-mono">Saniga<span class="text-[#58a6ff]">J</span></span>
+            </a>
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#about" class="nav-link text-[#8b949e] text-sm font-medium">About</a>
+                <a href="#skills" class="nav-link text-[#8b949e] text-sm font-medium">Skills</a>
+                <a href="#projects" class="nav-link text-[#8b949e] text-sm font-medium">Projects</a>
+                <a href="#contributions" class="nav-link text-[#8b949e] text-sm font-medium">Contributions</a>
+                <a href="#contact" class="nav-link text-[#8b949e] text-sm font-medium">Contact</a>
+                <a href="https://github.com/SanigaJ" target="_blank" class="bg-[#238636] hover:bg-[#2ea043] text-white text-sm font-medium px-4 py-2 rounded-lg transition-all flex items-center gap-2">
+                    <i class="fa-brands fa-github"></i> Follow
+                </a>
+            </div>
+            <!-- Mobile Hamburger -->
+            <button id="menuBtn" class="md:hidden text-[#8b949e] text-2xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 w-64 h-full bg-[#161b22] border-l border-[#30363d] p-6 md:hidden z-50">
+            <button id="closeMenu" class="text-[#8b949e] text-2xl mb-8"><i class="fa-solid fa-xmark"></i></button>
+            <div class="flex flex-col gap-6">
+                <a href="#about" class="text-[#8b949e] hover:text-[#58a6ff] transition-colors">About</a>
+                <a href="#skills" class="text-[#8b949e] hover:text-[#58a6ff] transition-colors">Skills</a>
+                <a href="#projects" class="text-[#8b949e] hover:text-[#58a6ff] transition-colors">Projects</a>
+                <a href="#contributions" class="text-[#8b949e] hover:text-[#58a6ff] transition-colors">Contributions</a>
+                <a href="#contact" class="text-[#8b949e] hover:text-[#58a6ff] transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-screen flex items-center pt-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 w-full">
+            <div class="grid md:grid-cols-5 gap-10 items-center">
+                <!-- Left: Info -->
+                <div class="md:col-span-3 space-y-6">
+                    <div class="animate-fadeInUp hidden-anim delay-100">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="status-dot"></span>
+                            <span class="text-[#3fb950] text-sm font-medium">Available for opportunities</span>
+                        </div>
+                        <p class="text-[#8b949e] text-lg mb-1">Hello, I'm</p>
+                        <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-tight">
+                            <span class="gradient-text">Saniga J</span>
+                        </h1>
+                    </div>
+                    <div class="animate-fadeInUp hidden-anim delay-300">
+                        <div class="font-mono text-[#58a6ff] text-lg sm:text-xl">
+                            <span class="typing-text inline-block">Full Stack Developer & Open Source Enthusiast</span>
+                        </div>
+                    </div>
+                    <p class="animate-fadeInUp hidden-anim delay-400 text-[#8b949e] text-base sm:text-lg leading-relaxed max-w-xl">
+                        Passionate about building elegant, scalable, and performant web applications. I love contributing to open-source and turning complex problems into simple, beautiful solutions.
+                    </p>
+                    <div class="animate-fadeInUp hidden-anim delay-500 flex flex-wrap gap-3">
+                        <span class="tag"><i class="fa-solid fa-location-dot mr-1"></i> Remote</span>
+                        <span class="tag"><i class="fa-solid fa-code mr-1"></i> 50+ Repos</span>
+                        <span class="tag"><i class="fa-solid fa-star mr-1"></i> 200+ Stars</span>
+                        <span class="tag"><i class="fa-solid fa-code-fork mr-1"></i> 80+ Forks</span>
+                    </div>
+                    <div class="animate-fadeInUp hidden-anim delay-600 flex flex-wrap gap-4 pt-2">
+                        <a href="#projects" class="bg-[#238636] hover:bg-[#2ea043] text-white font-semibold px-6 py-3 rounded-lg transition-all flex items-center gap-2 text-sm">
+                            <i class="fa-solid fa-rocket"></i> View Projects
+                        </a>
+                        <a href="#contact" class="border border-[#30363d] hover:border-[#58a6ff] text-[#e6edf3] font-semibold px-6 py-3 rounded-lg transition-all flex items-center gap-2 text-sm">
+                            <i class="fa-solid fa-envelope"></i> Get in Touch
+                        </a>
+                    </div>
+                    <div class="animate-fadeInUp hidden-anim delay-700 flex gap-5 pt-2">
+                        <a href="https://github.com/SanigaJ" target="_blank" class="social-icon text-2xl"><i class="fa-brands fa-github"></i></a>
+                        <a href="#" class="social-icon text-2xl"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="#" class="social-icon text-2xl"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" class="social-icon text-2xl"><i class="fa-brands fa-dev"></i></a>
+                        <a href="#" class="social-icon text-2xl"><i class="fa-solid fa-blog"></i></a>
+                    </div>
+                </div>
+                <!-- Right: Profile Image -->
+                <div class="md:col-span-2 flex justify-center animate-fadeIn hidden-anim delay-300">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-gradient-to-r from-[#58a6ff] via-[#3fb950] to-[#f78166] rounded-full opacity-20 blur-xl animate-float"></div>
+                        <img src="https://images.pexels.com/photos/16764124/pexels-photo-16764124.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" 
+                             alt="Saniga J Profile"
+                             class="profile-img relative w-56 h-56 sm:w-72 sm:h-72 rounded-full object-cover shadow-2xl">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="section-divider mb-16"></div>
+            <div class="text-center mb-12 hidden-anim animate-fadeInUp">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-3">About <span class="text-[#58a6ff]">Me</span></h2>
+                <p class="text-[#8b949e] max-w-2xl mx-auto">A little bit about who I am and what drives me</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-10 items-center">
+                <div class="glass-card p-6 hidden-anim animate-fadeInUp">
+                    <img src="https://images.pexels.com/photos/34803994/pexels-photo-34803994.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" 
+                         alt="Workspace"
+                         class="rounded-lg w-full h-64 object-cover">
+                </div>
+                <div class="space-y-5 hidden-anim animate-fadeInUp delay-200">
+                    <div class="glass-card p-5 flex gap-4 items-start">
+                        <div class="bg-[#58a6ff20] text-[#58a6ff] w-12 h-12 rounded-lg flex items-center justify-center text-xl flex-shrink-0">
+                            <i class="fa-solid fa-user-graduate"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-lg mb-1">Background</h3>
+                            <p class="text-[#8b949e] text-sm leading-relaxed">Computer Science graduate with a deep passion for software engineering. Started coding at 16 and never looked back.</p>
+                        </div>
+                    </div>
+                    <div class="glass-card p-5 flex gap-4 items-start">
+                        <div class="bg-[#3fb95020] text-[#3fb950] w-12 h-12 rounded-lg flex items-center justify-center text-xl flex-shrink-0">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-lg mb-1">Passion</h3>
+                            <p class="text-[#8b949e] text-sm leading-relaxed">I thrive on building tools that make developers' lives easier. Open-source is at the heart of everything I do.</p>
+                        </div>
+                    </div>
+                    <div class="glass-card p-5 flex gap-4 items-start">
+                        <div class="bg-[#f7816620] text-[#f78166] w-12 h-12 rounded-lg flex items-center justify-center text-xl flex-shrink-0">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-lg mb-1">Goals</h3>
+                            <p class="text-[#8b949e] text-sm leading-relaxed">Aiming to contribute to impactful projects and mentor the next generation of developers worldwide.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="section-divider mb-16"></div>
+            <div class="text-center mb-12 hidden-anim animate-fadeInUp">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-3">Tech <span class="text-[#3fb950]">Stack</span></h2>
+                <p class="text-[#8b949e] max-w-2xl mx-auto">Technologies and tools I work with daily</p>
+            </div>
+            <!-- Skill Cards Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mb-12">
+                <div class="glass-card p-5 text-center hidden-anim animate-fadeInUp delay-100">
+                    <i class="fa-brands fa-js text-4xl text-[#f7df1e] mb-3"></i>
+                    <p class="font-medium text-sm">JavaScript</p>
+                </div>
+                <div class="glass-card p-5 text-center hidden-anim animate-fadeInUp delay-200">
+                    <i class="fa-brands fa-python text-4xl text-[#3776ab] mb-3"></i>
+                    <p class="font-medium text-sm">Python</p>
+                </div>
+                <div class="glass-card p-5 text-center hidden-anim animate-fadeInUp delay-100">
+                    <i class="fa-brands fa-react text-4xl text-[#61dafb] mb-3"></i>
+                    <p class="font-medium text-sm">React</p>
+                </div>
+                <div class="glass-card p-5 text-center hidden-anim animate-fadeInUp delay-200">
+                    <i class="fa-brands fa-node-js text-4xl text-[#68a063] mb-3"></i>
+                    <p class="font-medium text-sm">Node.js</p>
+                </div>
+                <div class="glass-card p-5 text-center hidden-anim animate-fadeInUp delay-300">
+                    <i class="fa-brands fa-html5 text-4xl text-[#e44d26] mb-3"></i>
+                    <p class="font-medium text-sm">HTML5</p>
+                </div>
+                <div class="glass-card p-5 text-center hidden-anim animate-fadeInUp delay-400">
+                    <i class="fa-brands fa-css3-alt text-4xl text-[#264de4] mb-3"></i>
+                    <p class="font-medium text-sm">CSS3</p>
+                </div>
+                <div class="glass-card p-5 text-center hidden-anim animate-fadeInUp delay-300">
+                    <i class="fa-brands fa-docker text-4xl text-[#2496ed] mb-3"></i>
+                    <p class="font-medium text-sm">Docker</p>
+                </div>
+                <div class="glass-card p-5 text-center hidden-anim animate-fadeInUp delay-400">
+                    <i class="fa-brands fa-git-alt text-4xl text-[#f05032] mb-3"></i>
+                    <p class="font-medium text-sm">Git</p>
+                </div>
+            </div>
+            <!-- Proficiency Bars -->
+            <div class="glass-card p-6 sm:p-8 hidden-anim animate-fadeInUp">
+                <h3 class="font-semibold text-lg mb-6 text-[#58a6ff]"><i class="fa-solid fa-chart-bar mr-2"></i>Proficiency</h3>
+                <div class="space-y-5">
+                    <div>
+                        <div class="flex justify-between mb-2 text-sm"><span>JavaScript / TypeScript</span><span class="text-[#8b949e]">92%</span></div>
+                        <div class="skill-bar"><div class="skill-fill" style="--fill: 92%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2 text-sm"><span>React / Next.js</span><span class="text-[#8b949e]">88%</span></div>
+                        <div class="skill-bar"><div class="skill-fill" style="--fill: 88%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2 text-sm"><span>Python / Django</span><span class="text-[#8b949e]">85%</span></div>
+                        <div class="skill-bar"><div class="skill-fill" style="--fill: 85%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2 text-sm"><span>Node.js / Express</span><span class="text-[#8b949e]">82%</span></div>
+                        <div class="skill-bar"><div class="skill-fill" style="--fill: 82%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2 text-sm"><span>Docker / DevOps</span><span class="text-[#8b949e]">75%</span></div>
+                        <div class="skill-bar"><div class="skill-fill" style="--fill: 75%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2 text-sm"><span>SQL / MongoDB</span><span class="text-[#8b949e]">80%</span></div>
+                        <div class="skill-bar"><div class="skill-fill" style="--fill: 80%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="section-divider mb-16"></div>
+            <div class="text-center mb-12 hidden-anim animate-fadeInUp">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-3">Featured <span class="text-[#f78166]">Projects</span></h2>
+                <p class="text-[#8b949e] max-w-2xl mx-auto">Pinned repositories and side projects I'm proud of</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Project 1 -->
+                <div class="glass-card p-6 flex flex-col hidden-anim animate-fadeInUp delay-100">
+                    <div class="flex items-center gap-3 mb-3">
+                        <i class="fa-solid fa-book text-[#8b949e]"></i>
+                        <h3 class="font-semibold text-[#58a6ff] text-lg">DevDash</h3>
+                        <span class="ml-auto text-xs border border-[#30363d] px-2 py-0.5 rounded-full text-[#8b949e]">Public</span>
+                    </div>
+                    <p class="text-[#8b949e] text-sm mb-4 flex-grow">A customizable developer dashboard with widgets for GitHub stats, CI/CD pipelines, and project management.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="tag text-xs">React</span>
+                        <span class="tag text-xs">TypeScript</span>
+                        <span class="tag text-xs">GraphQL</span>
+                    </div>
+                    <div class="flex items-center gap-4 text-sm text-[#8b949e]">
+                        <span class="flex items-center gap-1"><span class="lang-dot" style="background: #f7df1e;"></span> JavaScript</span>
+                        <span class="flex items-center gap-1"><i class="fa-regular fa-star"></i> 128</span>
+                        <span class="flex items-center gap-1"><i class="fa-solid fa-code-fork"></i> 34</span>
+                    </div>
+                </div>
+                <!-- Project 2 -->
+                <div class="glass-card p-6 flex flex-col hidden-anim animate-fadeInUp delay-200">
+                    <div class="flex items-center gap-3 mb-3">
+                        <i class="fa-solid fa-book text-[#8b949e]"></i>
+                        <h3 class="font-semibold text-[#58a6ff] text-lg">APIForge</h3>
+                        <span class="ml-auto text-xs border border-[#30363d] px-2 py-0.5 rounded-full text-[#8b949e]">Public</span>
+                    </div>
+                    <p class="text-[#8b949e] text-sm mb-4 flex-grow">A lightning-fast REST API generator with auto-documentation, validation, and rate limiting built-in.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="tag text-xs">Node.js</span>
+                        <span class="tag text-xs">Express</span>
+                        <span class="tag text-xs">Swagger</span>
+                    </div>
+                    <div class="flex items-center gap-4 text-sm text-[#8b949e]">
+                        <span class="flex items-center gap-1"><span class="lang-dot" style="background: #3178c6;"></span> TypeScript</span>
+                        <span class="flex items-center gap-1"><i class="fa-regular fa-star"></i> 95</span>
+                        <span class="flex items-center gap-1"><i class="fa-solid fa-code-fork"></i> 22</span>
+                    </div>
+                </div>
+                <!-- Project 3 -->
+                <div class="glass-card p-6 flex flex-col hidden-anim animate-fadeInUp delay-300">
+                    <div class="flex items-center gap-3 mb-3">
+                        <i class="fa-solid fa-book text-[#8b949e]"></i>
+                        <h3 class="font-semibold text-[#58a6ff] text-lg">CloudSync</h3>
+                        <span class="ml-auto text-xs border border-[#30363d] px-2 py-0.5 rounded-full text-[#8b949e]">Public</span>
+                    </div>
+                    <p class="text-[#8b949e] text-sm mb-4 flex-grow">Real-time file synchronization tool across cloud providers with end-to-end encryption and conflict resolution.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="tag text-xs">Python</span>
+                        <span class="tag text-xs">AWS</span>
+                        <span class="tag text-xs">Docker</span>
+                    </div>
+                    <div class="flex items-center gap-4 text-sm text-[#8b949e]">
+                        <span class="flex items-center gap-1"><span class="lang-dot" style="background: #3776ab;"></span> Python</span>
+                        <span class="flex items-center gap-1"><i class="fa-regular fa-star"></i> 76</span>
+                        <span class="flex items-center gap-1"><i class="fa-solid fa-code-fork"></i> 18</span>
+                    </div>
+                </div>
+                <!-- Project 4 -->
+                <div class="glass-card p-6 flex flex-col hidden-anim animate-fadeInUp delay-200">
+                    <div class="flex items-center gap-3 mb-3">
+                        <i class="fa-solid fa-book text-[#8b949e]"></i>
+                        <h3 class="font-semibold text-[#58a6ff] text-lg">MarkdownLive</h3>
+                        <span class="ml-auto text-xs border border-[#30363d] px-2 py-0.5 rounded-full text-[#8b949e]">Public</span>
+                    </div>
+                    <p class="text-[#8b949e] text-sm mb-4 flex-grow">A collaborative real-time Markdown editor with live preview, syntax highlighting, and export options.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="tag text-xs">Vue.js</span>
+                        <span class="tag text-xs">WebSocket</span>
+                        <span class="tag text-xs">Firebase</span>
+                    </div>
+                    <div class="flex items-center gap-4 text-sm text-[#8b949e]">
+                        <span class="flex items-center gap-1"><span class="lang-dot" style="background: #42b883;"></span> Vue</span>
+                        <span class="flex items-center gap-1"><i class="fa-regular fa-star"></i> 54</span>
+                        <span class="flex items-center gap-1"><i class="fa-solid fa-code-fork"></i> 12</span>
+                    </div>
+                </div>
+                <!-- Project 5 -->
+                <div class="glass-card p-6 flex flex-col hidden-anim animate-fadeInUp delay-300">
+                    <div class="flex items-center gap-3 mb-3">
+                        <i class="fa-solid fa-book text-[#8b949e]"></i>
+                        <h3 class="font-semibold text-[#58a6ff] text-lg">TermUI</h3>
+                        <span class="ml-auto text-xs border border-[#30363d] px-2 py-0.5 rounded-full text-[#8b949e]">Public</span>
+                    </div>
+                    <p class="text-[#8b949e] text-sm mb-4 flex-grow">Beautiful terminal UI framework for building interactive CLI applications with rich components and theming.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="tag text-xs">Rust</span>
+                        <span class="tag text-xs">TUI</span>
+                        <span class="tag text-xs">CLI</span>
+                    </div>
+                    <div class="flex items-center gap-4 text-sm text-[#8b949e]">
+                        <span class="flex items-center gap-1"><span class="lang-dot" style="background: #dea584;"></span> Rust</span>
+                        <span class="flex items-center gap-1"><i class="fa-regular fa-star"></i> 43</span>
+                        <span class="flex items-center gap-1"><i class="fa-solid fa-code-fork"></i> 9</span>
+                    </div>
+                </div>
+                <!-- Project 6 -->
+                <div class="glass-card p-6 flex flex-col hidden-anim animate-fadeInUp delay-400">
+                    <div class="flex items-center gap-3 mb-3">
+                        <i class="fa-solid fa-book text-[#8b949e]"></i>
+                        <h3 class="font-semibold text-[#58a6ff] text-lg">dotfiles</h3>
+                        <span class="ml-auto text-xs border border-[#30363d] px-2 py-0.5 rounded-full text-[#8b949e]">Public</span>
+                    </div>
+                    <p class="text-[#8b949e] text-sm mb-4 flex-grow">My personal development environment configs — Neovim, Zsh, Tmux, and more. Fully automated setup script.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="tag text-xs">Shell</span>
+                        <span class="tag text-xs">Lua</span>
+                        <span class="tag text-xs">Config</span>
+                    </div>
+                    <div class="flex items-center gap-4 text-sm text-[#8b949e]">
+                        <span class="flex items-center gap-1"><span class="lang-dot" style="background: #89e051;"></span> Shell</span>
+                        <span class="flex items-center gap-1"><i class="fa-regular fa-star"></i> 31</span>
+                        <span class="flex items-center gap-1"><i class="fa-solid fa-code-fork"></i> 8</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contributions Section -->
+    <section id="contributions" class="py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="section-divider mb-16"></div>
+            <div class="text-center mb-12 hidden-anim animate-fadeInUp">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-3">Contribution <span class="text-[#3fb950]">Graph</span></h2>
+                <p class="text-[#8b949e] max-w-2xl mx-auto">My coding activity over the past year</p>
+            </div>
+            <!-- Stats -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-10">
+                <div class="glass-card p-5 text-center hidden-anim animate-fadeInUp delay-100">
+                    <div class="text-3xl font-bold text-[#3fb950] counter" data-target="1247">0</div>
+                    <p class="text-[#8b949e] text-sm mt-1">Contributions</p>
+                </div>
+                <div class="glass-card p-5 text-center hidden-anim animate-fadeInUp delay-200">
+                    <div class="text-3xl font-bold text-[#58a6ff] counter" data-target="52">0</div>
+                    <p class="text-[#8b949e] text-sm mt-1">Repositories</p>
+                </div>
+                <div class="glass-card p-5 text-center hidden-anim animate-fadeInUp delay-300">
+                    <div class="text-3xl font-bold text-[#f78166] counter" data-target="38">0</div>
+                    <p class="text-[#8b949e] text-sm mt-1">Pull Requests</p>
+                </div>
+                <div class="glass-card p-5 text-center hidden-anim animate-fadeInUp delay-400">
+                    <div class="text-3xl font-bold text-[#d2a8ff] counter" data-target="15">0</div>
+                    <p class="text-[#8b949e] text-sm mt-1">Issues Resolved</p>
+                </div>
+            </div>
+            <!-- Contribution Graph -->
+            <div class="glass-card p-6 sm:p-8 overflow-x-auto hidden-anim animate-fadeInUp">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-semibold text-sm text-[#8b949e]">
+                        <span class="counter" data-target="1247">0</span> contributions in the last year
+                    </h3>
+                </div>
+                <div id="contribGraph" class="flex gap-[3px] min-w-[720px]"></div>
+                <div class="flex items-center justify-end gap-2 mt-4 text-xs text-[#8b949e]">
+                    <span>Less</span>
+                    <span class="contrib-cell" style="background: #161b22;"></span>
+                    <span class="contrib-cell" style="background: #0e4429;"></span>
+                    <span class="contrib-cell" style="background: #006d32;"></span>
+                    <span class="contrib-cell" style="background: #26a641;"></span>
+                    <span class="contrib-cell" style="background: #39d353;"></span>
+                    <span>More</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="section-divider mb-16"></div>
+            <div class="text-center mb-12 hidden-anim animate-fadeInUp">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-3">Get in <span class="text-[#58a6ff]">Touch</span></h2>
+                <p class="text-[#8b949e] max-w-2xl mx-auto">I'm always open to new opportunities and collaborations</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-10">
+                <!-- Contact Info -->
+                <div class="space-y-6 hidden-anim animate-fadeInUp delay-100">
+                    <div class="glass-card p-5 flex items-center gap-4">
+                        <div class="bg-[#58a6ff20] text-[#58a6ff] w-12 h-12 rounded-lg flex items-center justify-center text-xl flex-shrink-0">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-sm text-[#8b949e]">Email</h4>
+                            <p class="text-[#e6edf3]">sanigaj.dev@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="glass-card p-5 flex items-center gap-4">
+                        <div class="bg-[#3fb95020] text-[#3fb950] w-12 h-12 rounded-lg flex items-center justify-center text-xl flex-shrink-0">
+                            <i class="fa-brands fa-github"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-sm text-[#8b949e]">GitHub</h4>
+                            <p class="text-[#e6edf3]">github.com/SanigaJ</p>
+                        </div>
+                    </div>
+                    <div class="glass-card p-5 flex items-center gap-4">
+                        <div class="bg-[#f7816620] text-[#f78166] w-12 h-12 rounded-lg flex items-center justify-center text-xl flex-shrink-0">
+                            <i class="fa-brands fa-linkedin"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-sm text-[#8b949e]">LinkedIn</h4>
+                            <p class="text-[#e6edf3]">linkedin.com/in/sanigaj</p>
+                        </div>
+                    </div>
+                    <div class="glass-card p-5 flex items-center gap-4">
+                        <div class="bg-[#d2a8ff20] text-[#d2a8ff] w-12 h-12 rounded-lg flex items-center justify-center text-xl flex-shrink-0">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-sm text-[#8b949e]">Location</h4>
+                            <p class="text-[#e6edf3]">Remote — Open to Worldwide</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Contact Form -->
+                <div class="glass-card p-6 sm:p-8 hidden-anim animate-fadeInUp delay-200">
+                    <form id="contactForm" class="space-y-5">
+                        <div>
+                            <label class="block text-sm font-medium text-[#8b949e] mb-2">Your Name</label>
+                            <input type="text" placeholder="John Doe" required
+                                   class="w-full bg-[#0d1117] border border-[#30363d] rounded-lg px-4 py-3 text-[#e6edf3] text-sm focus:border-[#58a6ff] focus:outline-none transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-[#8b949e] mb-2">Email Address</label>
+                            <input type="email" placeholder="john@example.com" required
+                                   class="w-full bg-[#0d1117] border border-[#30363d] rounded-lg px-4 py-3 text-[#e6edf3] text-sm focus:border-[#58a6ff] focus:outline-none transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-[#8b949e] mb-2">Subject</label>
+                            <input type="text" placeholder="Project Collaboration" required
+                                   class="w-full bg-[#0d1117] border border-[#30363d] rounded-lg px-4 py-3 text-[#e6edf3] text-sm focus:border-[#58a6ff] focus:outline-none transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-[#8b949e] mb-2">Message</label>
+                            <textarea rows="4" placeholder="Let's build something amazing together..." required
+                                      class="w-full bg-[#0d1117] border border-[#30363d] rounded-lg px-4 py-3 text-[#e6edf3] text-sm focus:border-[#58a6ff] focus:outline-none transition-colors resize-none"></textarea>
+                        </div>
+                        <button type="submit"
+                                class="w-full bg-[#238636] hover:bg-[#2ea043] text-white font-semibold py-3 rounded-lg transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                    <div id="formSuccess" class="hidden text-center py-8">
+                        <i class="fa-solid fa-circle-check text-[#3fb950] text-5xl mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-2">Message Sent!</h3>
+                        <p class="text-[#8b949e] text-sm">Thanks for reaching out. I'll get back to you soon.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 border-t border-[#21262d]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-2 text-[#8b949e] text-sm">
+                    <i class="fa-brands fa-github text-lg"></i>
+                    <span>© 2025 Saniga J. Built with <span class="text-[#f78166]">❤</span> and hosted on GitHub Pages.</span>
+                </div>
+                <div class="flex gap-5">
+                    <a href="https://github.com/SanigaJ" target="_blank" class="social-icon text-lg"><i class="fa-brands fa-github"></i></a>
+                    <a href="#" class="social-icon text-lg"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#" class="social-icon text-lg"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" class="social-icon text-lg"><i class="fa-brands fa-dev"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="backToTop" class="fixed bottom-6 right-6 bg-[#238636] hover:bg-[#2ea043] text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all opacity-0 pointer-events-none z-40">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Mobile Menu
+        const menuBtn = document.getElementById('menuBtn');
+        const closeMenu = document.getElementById('closeMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        menuBtn.addEventListener('click', () => mobileMenu.classList.add('open'));
+        closeMenu.addEventListener('click', () => mobileMenu.classList.remove('open'));
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+        });
+
+        // Back to Top Button
+        const backToTopBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTopBtn.style.opacity = '1';
+                backToTopBtn.style.pointerEvents = 'auto';
+            } else {
+                backToTopBtn.style.opacity = '0';
+                backToTopBtn.style.pointerEvents = 'none';
+            }
+        });
+        backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // Intersection Observer for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.remove('hidden-anim');
+
+                    // Animate skill bars
+                    entry.target.querySelectorAll('.skill-fill').forEach(bar => {
+                        bar.classList.add('animated');
+                    });
+
+                    // Animate counters
+                    entry.target.querySelectorAll('.counter').forEach(counter => {
+                        animateCounter(counter);
+                    });
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.hidden-anim').forEach(el => observer.observe(el));
+
+        // Counter Animation
+        function animateCounter(el) {
+            const target = parseInt(el.getAttribute('data-target'));
+            const duration = 2000;
+            const start = performance.now();
+
+            function update(currentTime) {
+                const elapsed = currentTime - start;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                el.textContent = Math.round(target * eased);
+                if (progress < 1) requestAnimationFrame(update);
+            }
+            requestAnimationFrame(update);
+        }
+
+        // Contribution Graph Generator
+        function generateContribGraph() {
+            const graph = document.getElementById('contribGraph');
+            const weeks = 52;
+            const colors = ['#161b22', '#0e4429', '#006d32', '#26a641', '#39d353'];
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+            // Seed random for consistent appearance
+            let seed = 42;
+            function seededRandom() {
+                seed = (seed * 16807) % 2147483647;
+                return (seed - 1) / 2147483646;
+            }
+
+            for (let w = 0; w < weeks; w++) {
+                const col = document.createElement('div');
+                col.style.display = 'flex';
+                col.style.flexDirection = 'column';
+                col.style.gap = '3px';
+
+                for (let d = 0; d < 7; d++) {
+                    const cell = document.createElement('div');
+                    cell.classList.add('contrib-cell');
+                    
+                    // Make it look realistic — more activity on weekdays
+                    const isWeekday = d >= 1 && d <= 5;
+                    const rand = seededRandom();
+                    let level;
+                    
+                    if (rand < 0.3) level = 0;
+                    else if (rand < 0.5) level = 1;
+                    else if (rand < 0.7) level = 2;
+                    else if (rand < 0.88) level = 3;
+                    else level = 4;
+
+                    if (!isWeekday && rand > 0.4) level = Math.max(0, level - 1);
+
+                    cell.style.background = colors[level];
+                    
+                    const contribs = [0, Math.ceil(seededRandom()*3), Math.ceil(seededRandom()*6+3), Math.ceil(seededRandom()*8+6), Math.ceil(seededRandom()*10+10)];
+                    cell.title = `${contribs[level]} contributions`;
+                    col.appendChild(cell);
+                }
+                graph.appendChild(col);
+            }
+        }
+        generateContribGraph();
+
+        // Contact Form
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            this.style.display = 'none';
+            document.getElementById('formSuccess').classList.remove('hidden');
+            
+            // Reset after 3 seconds
+            setTimeout(() => {
+                this.style.display = 'block';
+                document.getElementById('formSuccess').classList.add('hidden');
+                this.reset();
+            }, 3000);
+        });
+
+        // Nav active state on scroll
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY + 100;
+            sections.forEach(section => {
+                const top = section.offsetTop;
+                const height = section.offsetHeight;
+                const id = section.getAttribute('id');
+                const link = document.querySelector(`nav a[href="#${id}"]`);
+                if (link) {
+                    if (scrollY >= top && scrollY < top + height) {
+                        link.style.color = '#58a6ff';
+                    } else {
+                        link.style.color = '#8b949e';
+                    }
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.borderBottomColor = '#30363d';
+            } else {
+                nav.style.borderBottomColor = '#21262d';
+            }
+        });
+    </script>
+</body>
+</html>
